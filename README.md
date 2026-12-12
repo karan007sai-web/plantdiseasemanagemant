@@ -1,5 +1,9 @@
 # Plant Disease Management System
 
+**[Open the live demo](https://plant-disease-management.onrender.com/)**
+
+Upload a leaf photo to try the analysis and translation features. The first visit may take a minute while the free server wakes up.
+
 A college mini-project for exploring visible leaf symptoms. It runs locally on a laptop and uses Google Gemini for inference. No training, datasets, GPU, model weights or JavaScript build tools are needed.
 
 ## Quick start
