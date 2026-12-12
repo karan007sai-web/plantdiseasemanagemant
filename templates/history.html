@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="mast tilt"><div><small>Field records / {{rows|length}} saved</small><h1>Analysis <em>History</em></h1></div><img src="/static/archive.webp" alt=""></section>
+{% if config.PUBLIC_APP %}<p>Only reports from this browser are shown. This demo clears saved data when the server sleeps, restarts or redeploys.</p>{% endif %}
+{% if rows %}<label class="filter">Find a report <input id="search" type="search" placeholder="Plant, disease or status"></label><p hidden id="noMatch">No reports match your search.</p>{% endif %}
+<div class="card scroll">{% if rows %}
+<table><thead><tr>{% for h in ['Date (UTC)','Plant','Disease','Health status','Confidence','Report'] %}<th>{{h}}</th>{% endfor %}</tr></thead>
+<tbody>{% for r in rows %}<tr><td><img class="thumb" src="/image/{{r.id}}" loading="lazy" alt="">{{r.created_at[:16]}}</td><td>{{r.plant_name}}</td><td>{{r.disease_name}}</td><td>{{r.health_status}}</td><td>{{r.confidence}}</td><td><a href="{{url_for('result',num=r.id)}}">Open →</a></td></tr>{% endfor %}</tbody></table>
+{% else %}<h2>No saved analyses yet</h2><p>Your first successful leaf analysis will appear here.</p>{% endif %}</div>
+<a class="button" href="/">Analyze Another Leaf</a>
+{% endblock %}

@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: plant-disease-management
+    runtime: python
+    plan: free
+    buildCommand: python -m pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 2 --timeout 90 --no-control-socket
+    healthCheckPath: /health
+    envVars:
+      - key: PUBLIC_APP
+        value: "1"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: VISION_API_KEY
+        sync: false

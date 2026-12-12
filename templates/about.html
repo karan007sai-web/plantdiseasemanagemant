@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="mast tilt"><div><small>About the system</small><h1>Inside the <em>lab.</em></h1></div><img src="/static/leaf.webp" alt=""></section>
+<div class="grid">
+{% for art,title,text in [
+('camera','The photo','Choose a well-lit close-up of one leaf. The app checks the file, corrects its orientation and sends a resized copy to Google Gemini. Only share photos you are comfortable sending to Google.'),
+('scope','The analysis','Gemini checks for a leaf before identifying visible symptoms. A low-confidence diagnosis is marked uncertain. Confidence is a qualitative estimate.'),
+('plant','The advice','Disease, nutrient deficiencies and weather damage can look alike. Confirm treatment with a local agricultural expert. Translation uses the saved English text and may contain errors.'),
+('archive','Your records','The free hosted demo keeps reports and photos temporarily on the server. Your browser cookie controls access. The local edition saves history on your computer.')] %}
+<section class="card tilt"><img class="icon" src="/static/{{art}}.webp" alt=""><small>0{{loop.index}} / Field guide</small><h2>{{title}}</h2><p>{{text}}</p></section>
+{% endfor %}</div>
+<a class="button" href="/#upload">Check a leaf →</a>
+{% endblock %}

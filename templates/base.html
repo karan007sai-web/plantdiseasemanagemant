@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plant Disease Management System</title>
+<link rel="stylesheet" href="{{ url_for('static',filename='css/style.css') }}">
+<script defer src="{{ url_for('static',filename='js/script.js') }}"></script></head>
+<body id="top" class="{{request.endpoint}}">
+<div class="strip" aria-hidden="true">◆ &nbsp; PLANT HEALTH &nbsp; ◆ &nbsp; VISUAL ANALYSIS &nbsp; ◆ &nbsp; FIVE LANGUAGES &nbsp; ◆ &nbsp; LOCAL HISTORY &nbsp; ◆</div><header><nav><a class="brand" href="/"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#126443"/><path fill="#dbf4a7" d="M9 24Q4 10 28 7Q29 29 12 26L23 13Z"/></svg>Plant Disease Management</a>
+<div>{% for route,label in [('home','Home'),('history','History'),('about','About')] %}
+<a href="{{url_for(route)}}" {% if request.endpoint==route %}aria-current="page"{% endif %}>{{label}}</a>{% endfor %}</div><button id="motion" aria-pressed="false" title="Toggle visual effects">Motion</button></nav></header>
+<main>{% block content %}{% endblock %}
+<p role="alert" id="error" hidden></p></main>
+<footer><a href="#top">Back to top ↑</a><p>Results are AI-assisted and should not replace professional agricultural advice.</p></footer>
+</body></html>

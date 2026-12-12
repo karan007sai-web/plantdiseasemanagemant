@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="mast tilt"><div><small>Report {{row.id}} / {{row.created_at[:10]}}</small><h1>Leaf <em>analysis</em></h1></div><img src="/static/scope.webp" alt=""></section>
+<div class="bar"><label>Language <select id="language" data-url="{{url_for('translate',num=row.id,lang='en')}}">{% for key,label in languages.items() %}<option value="{{key}}">{{label}}</option>{% endfor %}</select></label></div>
+<p id="loading" role="status" hidden>Translating...</p>
+<script id="original" type="application/json">{{ report|tojson }}</script>
+<div id="report">
+<section class="card summary"><img src="{{url_for('image',num=row.id)}}" alt="Uploaded leaf">
+<dl>{% for key,label in [('plant_name','Plant'),('health_status','Health Status'),('disease_name','Detected Disease'),('confidence','Confidence')] %}
+<dt>{{label}}</dt><dd data-field="{{key}}">{{report[key]}}</dd>{% endfor %}</dl></section>
+<div class="grid">{% for key,label in [('symptoms','Symptoms'),('possible_causes','Possible Causes'),('treatment','Recommended Treatment'),('prevention','Prevention')] %}
+<section class="card tilt"><img class="icon" alt="" src="/static/{{['leaf','scope','plant','camera'][loop.index0]}}.webp"><h2><span class="number">0{{loop.index}}</span>{{label}}</h2><ul data-field="{{key}}">{% for item in report[key] %}<li>{{item}}</li>{% else %}<li>—</li>{% endfor %}</ul></section>{% endfor %}</div></div>
+<a class="button" href="/">Analyze Another Leaf</a>
+{% endblock %}

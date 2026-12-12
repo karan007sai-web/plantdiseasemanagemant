@@ -1,0 +1,4 @@
+Flask>=3.1,<4
+Pillow>=12,<14
+python-dotenv>=1,<2
+gunicorn>=26.2,<27; sys_platform != "win32"
